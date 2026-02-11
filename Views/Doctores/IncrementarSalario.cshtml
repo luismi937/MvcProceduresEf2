@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Incrementar Salario por Especialidad";
+    var especialidades = ViewData["Especialidades"] as List<string>;
+}
+
+<h1>Incrementar Salario por Especialidad</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Seleccione Especialidad e Incremento</h5>
+                
+                <form method="post" id="formIncremento">
+                    <div class="form-group mb-3">
+                        <label for="especialidad" class="form-label">Especialidad</label>
+                        <select name="especialidad" id="especialidad" class="form-select" required>
+                            <option value="">-- Seleccione una especialidad --</option>
+                            @if (especialidades != null)
+                            {
+                                @foreach (var esp in especialidades)
+                                {
+                                    <option value="@esp">@esp</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="incremento" class="form-label">Incremento Salarial (€)</label>
+                        <input type="number" name="incremento" id="incremento" class="form-control" min="1" required />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" formaction="@Url.Action("IncrementarSalarioProcedure")" class="btn btn-primary">
+                            <i class="bi bi-database"></i> Incrementar con Stored Procedure
+                        </button>
+                        <button type="submit" formaction="@Url.Action("IncrementarSalarioEF")" class="btn btn-success">
+                            <i class="bi bi-gear"></i> Incrementar con Entity Framework
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">Información</h5>
+                <p class="card-text">
+                    Esta funcionalidad permite incrementar el salario de todos los doctores de una especialidad específica.
+                </p>
+                <ul>
+                    <li><strong>Stored Procedure:</strong> Utiliza un procedimiento almacenado en SQL Server para realizar la actualización directamente en la base de datos.</li>
+                    <li><strong>Entity Framework:</strong> Carga los doctores en memoria, actualiza sus salarios y guarda los cambios mediante EF Core.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>  

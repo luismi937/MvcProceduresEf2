@@ -1,0 +1,56 @@
+﻿@model List<Doctor>
+
+@{
+    ViewData["Title"] = "Doctores Actualizados";
+    var mensaje = ViewData["Mensaje"] as string;
+    var especialidad = ViewData["Especialidad"] as string;
+    var incremento = ViewData["Incremento"];
+}
+
+<h1>Doctores Actualizados</h1>
+
+<div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">✓ @mensaje</h4>
+    <p>Especialidad: <strong>@especialidad</strong></p>
+    <p>Incremento aplicado: <strong>@incremento €</strong></p>
+</div>
+
+<hr />
+
+@if (Model != null && Model.Any())
+{
+    <h3>Doctores de la especialidad @especialidad</h3>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Hospital</th>
+                <th>Doctor Nº</th>
+                <th>Apellido</th>
+                <th>Especialidad</th>
+                <th>Salario Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doctor in Model)
+            {
+                <tr>
+                    <td>@doctor.HospitalCod</td>
+                    <td>@doctor.DoctorNo</td>
+                    <td>@doctor.Apellido</td>
+                    <td>@doctor.Especialidad</td>
+                    <td>@doctor.Salario.ToString("N0") €</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        No se encontraron doctores para esta especialidad.
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-action="IncrementarSalario" class="btn btn-primary">Realizar otro incremento</a>
+</div>
